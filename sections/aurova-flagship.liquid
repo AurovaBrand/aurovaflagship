@@ -1,0 +1,265 @@
+{% schema %}
+{
+  "name": "Aurova Flagship",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "text", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "author", "label": "Author" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Aurova Flagship"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.aurova-wrapper * { box-sizing:border-box; margin:0; padding:0; }
+
+.aurova-wrapper {
+  font-family: Helvetica, Arial, sans-serif;
+  overflow-x:hidden;
+}
+
+/* Sticky Glass Banner */
+.aurova-banner {
+  position:sticky;
+  top:0;
+  z-index:9999;
+  height:76px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.aurova-track {
+  display:flex;
+  gap:80px;
+  animation:aurova-marquee 55s linear infinite;
+  white-space:nowrap;
+}
+
+.aurova-banner:hover .aurova-track {
+  animation-play-state:paused;
+}
+
+.aurova-item {
+  color:#fff;
+  font-size:14px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+@keyframes aurova-marquee {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(-50%,0,0); }
+}
+
+/* Hero */
+.aurova-hero {
+  height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  color:#fff;
+}
+
+.aurova-hero-text {
+  font-size:clamp(32px,5vw,64px);
+  font-weight:700;
+  text-align:center;
+  z-index:2;
+}
+
+/* Section */
+.aurova-section {
+  padding:120px 10%;
+  text-align:center;
+}
+
+.aurova-section.black {
+  background:#000;
+  color:#fff;
+}
+
+/* Feature Grid */
+.aurova-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  margin-top:60px;
+}
+
+.aurova-box {
+  background:#000;
+  color:#fff;
+  border-radius:24px;
+  padding:40px;
+  min-height:260px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* Testimonials */
+.aurova-testimonials {
+  background:#fff;
+  padding:120px 10%;
+}
+
+.aurova-testimonial-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  margin-top:60px;
+}
+
+.aurova-testimonial {
+  background:#fff;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.08);
+}
+
+/* Floating Buy */
+.aurova-buy {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  color:#fff;
+  padding:16px 45px;
+  border-radius:50px;
+  font-weight:600;
+  z-index:9999;
+  text-decoration:none;
+}
+</style>
+
+<div class="aurova-wrapper">
+
+<!-- Banner -->
+<div class="aurova-banner">
+  <div class="aurova-track">
+    <div class="aurova-item">Aurova Flagship — 2026 Edition</div>
+    <div class="aurova-item inventory-msg">Loading Stock...</div>
+    <div class="aurova-item">Precision Acoustic Engineering</div>
+    <div class="aurova-item">Aurova Flagship — 2026 Edition</div>
+    <div class="aurova-item inventory-msg">Loading Stock...</div>
+    <div class="aurova-item">Precision Acoustic Engineering</div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="aurova-hero">
+  <div class="aurova-hero-text">
+    Because everyone hears differently.
+  </div>
+</section>
+
+<!-- Engineering Section -->
+<section class="aurova-section">
+  <h2>The speaker you need. With two as one.</h2>
+  <p style="margin-top:20px; max-width:700px; margin-inline:auto;">
+    Precision-crafted dual architecture engineered to fill space with depth, clarity, and presence.
+  </p>
+</section>
+
+<!-- Features -->
+<section class="aurova-section black">
+  <h2>What we offer & why you should choose us</h2>
+
+  <div class="aurova-grid">
+    <div class="aurova-box">Dual Neodymium Drivers</div>
+    <div class="aurova-box">Bass Resonance Chamber</div>
+    <div class="aurova-box">10+ Hour Battery</div>
+    <div class="aurova-box">Bluetooth 5.0</div>
+    <div class="aurova-box">Reinforced ABS Housing</div>
+    <div class="aurova-box">Splittable Technology</div>
+  </div>
+</section>
+
+<!-- Product -->
+<section class="aurova-section">
+  {% if product %}
+    {% form 'product', product %}
+      <h2>{{ product.title }}</h2>
+      <p>{{ product.price | money }}</p>
+      <select name="id">
+        {% for variant in product.variants %}
+          <option value="{{ variant.id }}">{{ variant.title }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Add to Cart</button>
+    {% endform %}
+  {% endif %}
+</section>
+
+<!-- Testimonials -->
+<section class="aurova-testimonials">
+  <h2 style="text-align:center;">Testimonials</h2>
+
+  <div class="aurova-testimonial-grid">
+    {% for block in section.blocks %}
+      <div class="aurova-testimonial">
+        <p>{{ block.settings.quote }}</p>
+        <strong style="display:block; margin-top:15px;">
+          {{ block.settings.author }}
+        </strong>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Footer -->
+<section class="aurova-section black">
+  <h2>Designed to separate. Built to unite.</h2>
+  <p style="margin-top:40px; font-size:12px;">
+    unity in division, versatility, reliability. Aurova 2026 ©
+  </p>
+</section>
+
+<a href="#product" class="aurova-buy">BUY NOW</a>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  fetch("/products/{{ product.handle }}.js")
+    .then(res => res.json())
+    .then(data => {
+
+      let total = 0;
+      data.variants.forEach(v => {
+        if(v.inventory_quantity > 0) total += v.inventory_quantity;
+      });
+
+      let msg;
+      if(total > 0 && total <= 20){
+        msg = "Only " + total + " Left";
+      } else if(total > 20){
+        msg = "In Stock — Ready to Ship";
+      } else {
+        msg = "";
+      }
+
+      document.querySelectorAll(".inventory-msg")
+        .forEach(el => el.textContent = msg);
+
+    });
+
+});
+</script>
